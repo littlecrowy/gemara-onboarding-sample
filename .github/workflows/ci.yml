@@ -1,0 +1,78 @@
+name: Gemara Artifact Validation
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  cue-vet:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install standalone CUE v0.18.0 (Linux)
+        if: runner.os == 'Linux'
+        shell: bash
+        run: |
+          curl -sSL -o cue.tar.gz "https://github.com/cue-lang/cue/releases/download/v0.18.0/cue_v0.18.0_linux_amd64.tar.gz"
+          mkdir -p "$HOME/.local/bin"
+          tar -xzf cue.tar.gz -C "$HOME/.local/bin" cue
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+
+      - name: Install standalone CUE v0.18.0 (Windows)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $dir = Join-Path $env:RUNNER_TEMP "cue"
+          New-Item -ItemType Directory -Force -Path $dir | Out-Null
+          $zip = Join-Path $dir "cue.zip"
+          Invoke-WebRequest -Uri "https://github.com/cue-lang/cue/releases/download/v0.18.0/cue_v0.18.0_windows_amd64.zip" -OutFile $zip
+          Expand-Archive -Path $zip -DestinationPath $dir -Force
+          $dir | Out-File -FilePath $env:GITHUB_PATH -Encoding utf8 -Append
+
+      - name: Validate all 10 Gemara YAML artifacts
+        shell: pwsh
+        run: |
+          cue version
+          $checks = @(
+            @("#GuidanceCatalog", "guidance-catalog.yaml"),
+            @("#CapabilityCatalog", "capability-catalog.yaml"),
+            @("#ThreatCatalog", "threat-catalog.yaml"),
+            @("#ControlCatalog", "control-catalog.yaml"),
+            @("#Policy", "policy.yaml"),
+            @("#MappingDocument", "mapping-document.yaml"),
+            @("#EvaluationLog", "evaluation-log-baseline.yaml"),
+            @("#EvaluationLog", "evaluation-log-verified.yaml"),
+            @("#EnforcementLog", "enforcement-log.yaml"),
+            @("#AuditLog", "audit-log.yaml")
+          )
+          foreach ($c in $checks) {
+            Write-Host "Validating $($c[1]) against $($c[0])"
+            cue vet -c -d $c[0] github.com/gemaraproj/gemara@v1.6.0 $c[1]
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          }
+
+  cross-ref-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Python dependencies
+        run: python -m pip install --no-cache-dir pyyaml pytest
+
+      - name: Run cross-file reference integrity checker and regression tests
+        run: |
+          python scripts/check_refs.py .
+          pytest -v
