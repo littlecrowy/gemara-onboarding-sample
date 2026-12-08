@@ -1,0 +1,78 @@
+metadata:
+  id: GEMARA.ONBOARDING.ENF
+  type: EnforcementLog
+  gemara-version: "1.6.0"
+  version: 0.1.0
+  date: "2026-12-08T14:35:00Z"
+  description: >-
+    Layer 6 enforcement actions taken in response to the baseline Windows 11
+    evaluation failures on /tutorials/first-control-catalog/.
+  author:
+    id: littlecrowy
+    name: Daokai Huang
+    type: Human
+  mapping-references:
+    - id: GEMARA.ONBOARDING.POL
+      title: Gemara Website Introductory Tutorial Portability Policy
+      version: 0.1.0
+    - id: GEMARA.ONBOARDING.CTL
+      title: Gemara Tutorial Cross-Platform Onboarding Controls
+      version: 0.1.0
+    - id: GEMARA.ONBOARDING.EVAL.BASELINE
+      title: Baseline Evaluation Log on website@main
+      version: 0.1.0
+
+target:
+  id: gemaraproj-website-first-control-catalog
+  name: "gemaraproj/website tutorials/first-control-catalog/index.md (baseline main)"
+  type: Software
+  uri: "https://gemara.openssf.org/tutorials/first-control-catalog/"
+  environment: "Windows 11, PowerShell 5.1, standalone cue v0.18.0, no Go installed"
+
+disposition: Enforced
+
+actions:
+  - disposition: Enforced
+    method:
+      reference-id: GEMARA.ONBOARDING.POL
+      entry-id: ENF.PR.REVIEW
+    message: >-
+      Filed friction issue gemaraproj/website#86 and opened scoped remediation PR
+      gemaraproj/website#87 awaiting maintainer review.
+    start: "2026-12-08T14:00:00Z"
+    end: "2026-12-08T14:30:00Z"
+    steps:
+      - "Filed https://github.com/gemaraproj/website/issues/86 with Windows 11 PowerShell 5.1 reproduction output."
+      - "Opened https://github.com/gemaraproj/website/pull/87 updating tutorials/first-control-catalog/index.md."
+    justification:
+      assessments:
+        - result: Failed
+          requirement:
+            reference-id: GEMARA.ONBOARDING.CTL
+            entry-id: GEMARA.ONBOARDING.CTL01.AR01
+          plan:
+            reference-id: GEMARA.ONBOARDING.POL
+            entry-id: PLAN.CTL01
+          log:
+            reference-id: GEMARA.ONBOARDING.EVAL.BASELINE
+            entry-id: GEMARA.ONBOARDING.CTL01
+        - result: Failed
+          requirement:
+            reference-id: GEMARA.ONBOARDING.CTL
+            entry-id: GEMARA.ONBOARDING.CTL02.AR01
+          plan:
+            reference-id: GEMARA.ONBOARDING.POL
+            entry-id: PLAN.CTL02
+          log:
+            reference-id: GEMARA.ONBOARDING.EVAL.BASELINE
+            entry-id: GEMARA.ONBOARDING.CTL02
+        - result: Failed
+          requirement:
+            reference-id: GEMARA.ONBOARDING.CTL
+            entry-id: GEMARA.ONBOARDING.CTL03.AR01
+          plan:
+            reference-id: GEMARA.ONBOARDING.POL
+            entry-id: PLAN.CTL03
+          log:
+            reference-id: GEMARA.ONBOARDING.EVAL.BASELINE
+            entry-id: GEMARA.ONBOARDING.CTL03

@@ -1,0 +1,114 @@
+metadata:
+  id: GEMARA.ONBOARDING.AUD
+  type: AuditLog
+  gemara-version: "1.6.0"
+  version: 0.1.0
+  date: "2026-12-08T15:30:00Z"
+  description: >-
+    Layer 7 audit of cross-platform onboarding evidence for
+    tutorials/first-control-catalog/index.md before and after PR #87.
+  author:
+    id: littlecrowy
+    name: Daokai Huang
+    type: Human
+  mapping-references:
+    - id: GEMARA.ONBOARDING.POL
+      title: Gemara Website Introductory Tutorial Portability Policy
+      version: 0.1.0
+    - id: GEMARA.ONBOARDING.EVAL.BASELINE
+      title: Baseline Evaluation Log on website@main
+      version: 0.1.0
+    - id: GEMARA.ONBOARDING.EVAL.PR87
+      title: Verification Evaluation Log on PR #87
+      version: 0.1.0
+    - id: GEMARA.ONBOARDING.ENF
+      title: Enforcement Log for Baseline Failures
+      version: 0.1.0
+
+target:
+  id: gemaraproj-website-first-control-catalog
+  name: "gemaraproj/website tutorials/first-control-catalog/index.md"
+  type: Software
+  uri: "https://gemara.openssf.org/tutorials/first-control-catalog/"
+  environment: "Windows 11, PowerShell 5.1, standalone cue v0.18.0, no Go installed"
+
+owner:
+  responsible:
+    - name: Daokai Huang
+      email: dhuang372@gatech.edu
+      social: "https://github.com/littlecrowy"
+  accountable:
+    - name: Gemara Maintainers
+      affiliation: OpenSSF Gemara
+
+summary: >-
+  Baseline tutorial documentation failed three portability controls on Windows 11
+  PowerShell 5.1 without Go (website#86). Remediation PR #87 addresses all three
+  findings and passed re-evaluation across all four tutorial steps; merge remains
+  pending maintainer review.
+
+criteria:
+  - reference-id: GEMARA.ONBOARDING.POL
+    remarks: Evaluated against all four assessment plans in the draft tutorial portability policy.
+
+results:
+  - id: AUD.01
+    title: Baseline tutorial fails Windows PowerShell 5.1 and Go-free onboarding checks
+    type: Finding
+    description: >-
+      Published website@main failed PLAN.CTL01, PLAN.CTL02, and PLAN.CTL03 during
+      clean Windows 11 dogfooding. Enforcement action filed website#86 and opened
+      PR #87.
+    criteria-reference:
+      reference-id: GEMARA.ONBOARDING.POL
+      remarks: Assessed against policy assessment plans PLAN.CTL01-PLAN.CTL03.
+      entries:
+        - reference-id: PLAN.CTL01
+        - reference-id: PLAN.CTL02
+        - reference-id: PLAN.CTL03
+    evidence:
+      - id: EV.BASELINE.EVAL
+        type: EvaluationLog
+        collected-at: "2026-12-08T13:47:24Z"
+        description: Baseline Windows 11 evaluation log recording three Failed checks.
+        source:
+          reference-id: GEMARA.ONBOARDING.EVAL.BASELINE
+          remarks: Verified locally with standalone cue v0.18.0.
+      - id: EV.BASELINE.ENF
+        type: EnforcementLog
+        collected-at: "2026-12-08T14:30:00Z"
+        description: Enforcement log linking baseline findings to website#86 and PR #87.
+        source:
+          reference-id: GEMARA.ONBOARDING.ENF
+          remarks: Documents remediation steps awaiting maintainer review.
+    recommendations:
+      - id: REC.01
+        text: Review and merge gemaraproj/website#87 (coordinating Go version pinning with #79 and GOBIN with #75).
+        required: true
+
+  - id: AUD.02
+    title: Proposed PR #87 passes all four tutorial steps on Go-free Windows 11
+    type: Observation
+    description: >-
+      Re-evaluation of the updated tutorial markdown passes PLAN.CTL01-PLAN.CTL04
+      on Windows 11 PowerShell 5.1 using standalone cue v0.18.0.
+    criteria-reference:
+      reference-id: GEMARA.ONBOARDING.POL
+      remarks: Assessed against policy assessment plans PLAN.CTL01-PLAN.CTL04.
+      entries:
+        - reference-id: PLAN.CTL01
+        - reference-id: PLAN.CTL02
+        - reference-id: PLAN.CTL03
+        - reference-id: PLAN.CTL04
+    evidence:
+      - id: EV.PR87.EVAL
+        type: EvaluationLog
+        collected-at: "2026-12-08T14:30:00Z"
+        description: Post-fix verification evaluation log recording four Passed checks.
+        source:
+          reference-id: GEMARA.ONBOARDING.EVAL.PR87
+          remarks: Covers valid, typo-error, and corrected cue vet runs.
+    recommendations:
+      - id: REC.02
+        text: Add a lightweight windows-latest CI check in gemaraproj/website using standalone cue to prevent regressions.
+        required: false

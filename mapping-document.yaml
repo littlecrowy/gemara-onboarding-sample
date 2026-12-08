@@ -1,0 +1,70 @@
+title: Onboarding Controls to Accessibility Guidance Mapping
+metadata:
+  id: GEMARA.ONBOARDING.MAP
+  type: MappingDocument
+  gemara-version: "1.6.0"
+  version: 0.1.0
+  date: "2026-12-08T15:30:00Z"
+  description: >-
+    Layer 4 mapping connecting proposed tutorial portability controls
+    (GEMARA.ONBOARDING.CTL) to Layer 1 onboarding accessibility guidance
+    (GEMARA.ONBOARDING.GUI).
+  author:
+    id: littlecrowy
+    name: Daokai Huang
+    type: Human
+  mapping-references:
+    - id: GEMARA.ONBOARDING.CTL
+      title: Gemara Tutorial Cross-Platform Onboarding Controls
+      version: 0.1.0
+      description: Local Layer 2 control catalog for cross-platform tutorial portability.
+    - id: GEMARA.ONBOARDING.GUI
+      title: Gemara Cross-Platform Onboarding Guidance
+      version: 0.1.0
+      description: Local Layer 1 guidance catalog defining newcomer accessibility objectives.
+
+source-reference:
+  reference-id: GEMARA.ONBOARDING.CTL
+  entry-type: Control
+
+target-reference:
+  reference-id: GEMARA.ONBOARDING.GUI
+  entry-type: Guideline
+
+mappings:
+  - id: MAP.CTL01
+    source: GEMARA.ONBOARDING.CTL01
+    relationship: supports
+    targets:
+      - entry-id: GEMARA.ONBOARDING.GUI01
+        strength: 8
+        confidence-level: High
+        applicability: ["tutorial-docs"]
+        rationale: Standalone CUE links remove the Go toolchain barrier for CLI-only tutorials.
+  - id: MAP.CTL02
+    source: GEMARA.ONBOARDING.CTL02
+    relationship: supports
+    targets:
+      - entry-id: GEMARA.ONBOARDING.GUI01
+        strength: 8
+        confidence-level: High
+        applicability: ["tutorial-docs"]
+        rationale: Portable shell commands prevent syntax errors in Windows PowerShell 5.1.
+  - id: MAP.CTL03
+    source: GEMARA.ONBOARDING.CTL03
+    relationship: supports
+    targets:
+      - entry-id: GEMARA.ONBOARDING.GUI01
+        strength: 7
+        confidence-level: High
+        applicability: ["tutorial-docs"]
+        rationale: Filename-based error guidance stays accurate across macOS, Linux, and Windows.
+  - id: MAP.CTL04
+    source: GEMARA.ONBOARDING.CTL04
+    relationship: supports
+    targets:
+      - entry-id: GEMARA.ONBOARDING.GUI01
+        strength: 9
+        confidence-level: High
+        applicability: ["docs-ci"]
+        rationale: Clean Windows verification confirms end-to-end portability before publication.
