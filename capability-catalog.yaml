@@ -1,0 +1,44 @@
+title: Gemara Tutorial Cross-Platform Onboarding Capabilities
+metadata:
+  id: GEMARA.ONBOARDING.CAP
+  type: CapabilityCatalog
+  gemara-version: "1.6.0"
+  version: 0.1.0
+  description: >-
+    Capabilities expected from the Gemara website's first-control-catalog
+    tutorial so newcomers on Windows, macOS, and Linux can complete their first
+    schema validation without unnecessary setup friction.
+  author:
+    id: littlecrowy
+    name: Daokai Huang
+    type: Human
+
+groups:
+  - id: GEMARA.ONBOARDING.SETUP
+    title: Environment setup
+    description: Installing tooling and creating a working directory across operating systems.
+  - id: GEMARA.ONBOARDING.VALIDATION
+    title: Schema validation walkthrough
+    description: Running cue vet on valid and intentionally broken YAML examples and interpreting the output.
+
+capabilities:
+  - id: GEMARA.ONBOARDING.CAP01
+    title: Install CUE without a Go toolchain
+    description: >-
+      A newcomer who does not use Go can install the CUE CLI and reach a
+      working `cue version` check using standalone binaries or package managers.
+    group: GEMARA.ONBOARDING.SETUP
+  - id: GEMARA.ONBOARDING.CAP02
+    title: Run tutorial shell commands on Windows PowerShell 5.1
+    description: >-
+      A newcomer on Windows 11 using the default PowerShell 5.1 terminal can
+      copy and run every setup and validation command in the tutorial without
+      shell syntax errors.
+    group: GEMARA.ONBOARDING.SETUP
+  - id: GEMARA.ONBOARDING.CAP03
+    title: Locate YAML validation errors from CUE output across platforms
+    description: >-
+      A newcomer following Step 3 can identify the file path, line number, and
+      column of the intentional schema error regardless of platform-specific
+      line ordering in CUE's diagnostic output.
+    group: GEMARA.ONBOARDING.VALIDATION

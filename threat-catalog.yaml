@@ -1,0 +1,67 @@
+title: Gemara Tutorial Cross-Platform Onboarding Threats
+metadata:
+  id: GEMARA.ONBOARDING.THR
+  type: ThreatCatalog
+  gemara-version: "1.6.0"
+  version: 0.1.0
+  description: >-
+    Failure modes observed while dogfooding /tutorials/first-control-catalog/
+    on Windows 11 (PowerShell 5.1) without Go installed, as reported in
+    gemaraproj/website#86.
+  author:
+    id: littlecrowy
+    name: Daokai Huang
+    type: Human
+  mapping-references:
+    - id: GEMARA.ONBOARDING.CAP
+      title: Gemara Tutorial Cross-Platform Onboarding Capabilities
+      version: 0.1.0
+      description: Local capability catalog defining expected newcomer onboarding outcomes.
+
+groups:
+  - id: GEMARA.ONBOARDING.FRICTION
+    title: Onboarding friction and failure modes
+    description: Documentation assumptions that block or confuse newcomers on non-Unix or non-Go machines.
+
+threats:
+  - id: GEMARA.ONBOARDING.THR01
+    title: Unnecessary Go toolchain prerequisite blocks non-Go newcomers
+    description: >-
+      The tutorial instructs readers to install Go 1.25+ and run `go install`
+      even though the walkthrough only invokes `cue vet` and executes no Go
+      code. Non-Go newcomers face avoidable setup overhead or version-mismatch
+      errors (see gemaraproj/website#79 and #86).
+    group: GEMARA.ONBOARDING.FRICTION
+    capabilities:
+      - reference-id: GEMARA.ONBOARDING.CAP
+        remarks: Directly degrades the standalone CUE onboarding path.
+        entries:
+          - reference-id: GEMARA.ONBOARDING.CAP01
+            remarks: Forces a Go installation when a standalone CUE binary suffices.
+  - id: GEMARA.ONBOARDING.THR02
+    title: POSIX-only shell syntax fails in Windows PowerShell 5.1
+    description: >-
+      The tutorial uses `export PATH=...` and `mkdir gemara-tutorial && cd gemara-tutorial`,
+      both of which fail in Windows PowerShell 5.1 (where `&&` is not a valid
+      statement separator), causing immediate copy-paste failures before Step 1.
+    group: GEMARA.ONBOARDING.FRICTION
+    capabilities:
+      - reference-id: GEMARA.ONBOARDING.CAP
+        remarks: Prevents Windows newcomers from completing setup steps cleanly.
+        entries:
+          - reference-id: GEMARA.ONBOARDING.CAP02
+            remarks: Breaks workspace creation and PATH configuration on default Windows shells.
+  - id: GEMARA.ONBOARDING.THR03
+    title: Platform-dependent CUE error line ordering contradicts tutorial text
+    description: >-
+      Step 3 tells readers that the last line of the `cue vet` error output
+      points to `./my-catalog.yaml:27:12`. On Windows with `cue v0.18.0`, the
+      YAML location appears on the middle line between two schema cache paths,
+      whereas on macOS it appears on the last line.
+    group: GEMARA.ONBOARDING.FRICTION
+    capabilities:
+      - reference-id: GEMARA.ONBOARDING.CAP
+        remarks: Confuses newcomers learning to read CUE validation diagnostics.
+        entries:
+          - reference-id: GEMARA.ONBOARDING.CAP03
+            remarks: Readers checking only the last line see a `.cue` cache path instead of their YAML file.

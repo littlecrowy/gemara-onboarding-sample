@@ -1,0 +1,123 @@
+title: Gemara Tutorial Cross-Platform Onboarding Controls
+metadata:
+  id: GEMARA.ONBOARDING.CTL
+  type: ControlCatalog
+  gemara-version: "1.6.0"
+  version: 0.1.0
+  description: >-
+    Proposed controls for keeping Gemara's introductory tutorial usable on
+    Windows, macOS, and Linux without requiring a Go toolchain.
+  author:
+    id: littlecrowy
+    name: Daokai Huang
+    type: Human
+  mapping-references:
+    - id: GEMARA.ONBOARDING.THR
+      title: Gemara Tutorial Cross-Platform Onboarding Threats
+      version: 0.1.0
+      description: Local threat catalog capturing observed Windows/non-Go onboarding failure modes.
+  applicability-groups:
+    - id: tutorial-docs
+      title: Introductory tutorial documentation
+      description: Published newcomer tutorials on gemara.openssf.org that rely only on the CUE CLI.
+    - id: docs-ci
+      title: Documentation verification workflow
+      description: Automated or pre-release checks validating tutorial commands across platforms.
+
+groups:
+  - id: GEMARA.ONBOARDING.AUTHORING
+    title: Cross-platform tutorial authoring
+    description: Documentation standards that keep introductory guides portable across OSes and toolchains.
+  - id: GEMARA.ONBOARDING.VERIFICATION
+    title: Cross-platform tutorial verification
+    description: Repeatable checks confirming tutorial commands work on a Go-free Windows environment.
+
+controls:
+  - id: GEMARA.ONBOARDING.CTL01
+    title: Document standalone CUE installation alongside Go
+    objective: >-
+      Ensure newcomers who only need `cue vet` can install CUE without setting
+      up a full Go toolchain.
+    group: GEMARA.ONBOARDING.AUTHORING
+    threats:
+      - reference-id: GEMARA.ONBOARDING.THR
+        remarks: Removes the unnecessary Go barrier for CLI-only tutorials.
+        entries:
+          - reference-id: GEMARA.ONBOARDING.THR01
+            remarks: Provides a direct standalone binary / package-manager path.
+    assessment-requirements:
+      - id: GEMARA.ONBOARDING.CTL01.AR01
+        text: >-
+          Any introductory tutorial that invokes only `cue` MUST link to CUE's
+          standalone binary or package-manager installation options before
+          listing `go install`.
+        applicability: ["tutorial-docs"]
+        recommendation: >-
+          Link to https://cuelang.org/docs/introduction/installation/ and GitHub
+          Releases so Windows, macOS, and Linux users can pick the simplest path.
+
+  - id: GEMARA.ONBOARDING.CTL02
+    title: Keep tutorial shell commands portable across Windows PowerShell 5.1 and POSIX shells
+    objective: >-
+      Prevent copy-paste syntax errors for newcomers running default shells on
+      Windows, macOS, or Linux.
+    group: GEMARA.ONBOARDING.AUTHORING
+    threats:
+      - reference-id: GEMARA.ONBOARDING.THR
+        remarks: Eliminates POSIX-only command failures on Windows PowerShell 5.1.
+        entries:
+          - reference-id: GEMARA.ONBOARDING.THR02
+            remarks: Replaces `&&` chaining and scopes `export PATH` to macOS/Linux.
+    assessment-requirements:
+      - id: GEMARA.ONBOARDING.CTL02.AR01
+        text: >-
+          Tutorial command blocks MUST avoid `&&` chaining when separate lines
+          achieve the same result, and MUST label POSIX-only environment
+          commands (such as `export PATH`) as macOS/Linux examples.
+        applicability: ["tutorial-docs"]
+
+  - id: GEMARA.ONBOARDING.CTL03
+    title: Describe CUE diagnostics by content rather than fixed line position
+    objective: >-
+      Keep error-reading guidance accurate across operating systems and CUE
+      versions even when stack-line ordering varies.
+    group: GEMARA.ONBOARDING.AUTHORING
+    threats:
+      - reference-id: GEMARA.ONBOARDING.THR
+        remarks: Prevents readers from looking at the wrong diagnostic line on Windows.
+        entries:
+          - reference-id: GEMARA.ONBOARDING.THR03
+            remarks: Instructs readers to look for the line referencing their YAML filename.
+    assessment-requirements:
+      - id: GEMARA.ONBOARDING.CTL03.AR01
+        text: >-
+          Tutorial explanations of `cue vet` errors MUST identify the user's
+          file by filename (e.g., `my-catalog.yaml:27:12`) rather than assuming
+          it is always the last line of output.
+        applicability: ["tutorial-docs"]
+
+  - id: GEMARA.ONBOARDING.CTL04
+    title: Verify introductory tutorial commands on a Go-free Windows environment
+    objective: >-
+      Detect OS-specific shell or toolchain regressions in introductory
+      tutorials before they reach newcomers.
+    group: GEMARA.ONBOARDING.VERIFICATION
+    threats:
+      - reference-id: GEMARA.ONBOARDING.THR
+        remarks: Catches Go-dependency and PowerShell regressions automatically.
+        entries:
+          - reference-id: GEMARA.ONBOARDING.THR01
+            remarks: Verifies `cue vet` steps succeed with no Go binary on PATH.
+          - reference-id: GEMARA.ONBOARDING.THR02
+            remarks: Verifies setup commands run cleanly in Windows PowerShell.
+    assessment-requirements:
+      - id: GEMARA.ONBOARDING.CTL04.AR01
+        text: >-
+          Before publishing changes to `first-control-catalog`, all four
+          tutorial steps MUST be verified in a Windows PowerShell environment
+          using a standalone `cue` binary with no Go toolchain installed.
+        applicability: ["docs-ci"]
+        recommendation: >-
+          Run a lightweight GitHub Actions `windows-latest` job that downloads
+          a pinned CUE release binary and executes the tutorial's valid and
+          intentional-failure `cue vet` checks.
