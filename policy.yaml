@@ -1,0 +1,113 @@
+title: Gemara Website Introductory Tutorial Portability Policy
+metadata:
+  id: GEMARA.ONBOARDING.POL
+  type: Policy
+  gemara-version: "1.6.0"
+  version: 0.1.0
+  date: "2026-12-08T14:00:00Z"
+  draft: true
+  description: >-
+    Proposed Layer 3 policy adopting GEMARA.ONBOARDING.CTL for pull requests
+    that modify introductory tutorials on gemara.openssf.org.
+  author:
+    id: littlecrowy
+    name: Daokai Huang
+    type: Human
+  mapping-references:
+    - id: GEMARA.ONBOARDING.GUI
+      title: Gemara Cross-Platform Onboarding Guidance
+      version: 0.1.0
+    - id: GEMARA.ONBOARDING.CTL
+      title: Gemara Tutorial Cross-Platform Onboarding Controls
+      version: 0.1.0
+
+contacts:
+  responsible:
+    - name: Gemara Documentation Contributors
+      affiliation: OpenSSF Gemara
+  accountable:
+    - name: Gemara Maintainers
+      affiliation: OpenSSF Gemara
+
+scope:
+  in:
+    technologies:
+      - "gemara.openssf.org introductory tutorials"
+      - "CUE CLI (v0.18.0+)"
+    users:
+      - "First-time Gemara newcomers on Windows, macOS, and Linux"
+  out:
+    technologies:
+      - "Go SDK guides that intentionally require a Go compiler"
+
+imports:
+  guidance:
+    - reference-id: GEMARA.ONBOARDING.GUI
+  catalogs:
+    - reference-id: GEMARA.ONBOARDING.CTL
+
+implementation-plan:
+  notification-process: "Surface failed tutorial checks on website pull requests before merge."
+  evaluation-timeline:
+    start: "2026-12-08T00:00:00Z"
+    notes: "Initial dogfooding evaluation on Windows 11 (PowerShell 5.1, no Go)."
+  enforcement-timeline:
+    start: "2027-01-15T00:00:00Z"
+    notes: "Proposed target for automated windows-latest tutorial checks in website CI."
+
+adherence:
+  evaluation-methods:
+    - id: EVAL.WIN.MANUAL
+      type: Behavioral
+      mode: Manual
+      required: true
+      description: "Walk through all tutorial steps verbatim in Windows PowerShell 5.1 with standalone CUE and no Go installed."
+    - id: EVAL.WIN.CI
+      type: Behavioral
+      mode: Automated
+      required: false
+      description: "Run tutorial setup and cue vet commands in a windows-latest GitHub Actions workflow."
+  assessment-plans:
+    - id: PLAN.CTL01
+      requirement-id: GEMARA.ONBOARDING.CTL01.AR01
+      frequency: "On every PR modifying tutorials/first-control-catalog/index.md"
+      evaluation-methods:
+        - id: EVAL.DOC.REVIEW
+          type: Intent
+          mode: Manual
+          required: true
+          description: "Inspect Before you start section for standalone CUE installation links."
+    - id: PLAN.CTL02
+      requirement-id: GEMARA.ONBOARDING.CTL02.AR01
+      frequency: "On every PR modifying tutorials/first-control-catalog/index.md"
+      evaluation-methods:
+        - id: EVAL.WIN.PS51
+          type: Behavioral
+          mode: Manual
+          required: true
+          description: "Execute command blocks verbatim in Windows PowerShell 5.1."
+    - id: PLAN.CTL03
+      requirement-id: GEMARA.ONBOARDING.CTL03.AR01
+      frequency: "On every PR modifying tutorials/first-control-catalog/index.md"
+      evaluation-methods:
+        - id: EVAL.WIN.ERROR
+          type: Behavioral
+          mode: Manual
+          required: true
+          description: "Run Step 3 intentional typo and verify tutorial text matches observed diagnostic output."
+    - id: PLAN.CTL04
+      requirement-id: GEMARA.ONBOARDING.CTL04.AR01
+      frequency: "Before release or tutorial publication"
+      evaluation-methods:
+        - id: EVAL.WIN.E2E
+          type: Behavioral
+          mode: Manual
+          required: true
+          description: "Run Steps 1-4 on Windows 11 with standalone cue v0.18.0 and no Go on PATH."
+  enforcement-methods:
+    - id: ENF.PR.REVIEW
+      type: Gate
+      mode: Manual
+      required: true
+      description: "Require maintainer review confirming cross-platform checks passed before merging tutorial edits."
+  non-compliance: "Open a friction issue on gemaraproj/website and follow up with a scoped docs PR."

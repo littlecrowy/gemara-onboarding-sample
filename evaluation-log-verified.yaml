@@ -1,0 +1,130 @@
+metadata:
+  id: GEMARA.ONBOARDING.EVAL.PR87
+  type: EvaluationLog
+  gemara-version: "1.6.0"
+  version: 0.1.0
+  date: "2026-12-08T14:30:00Z"
+  description: >-
+    Verification evaluation after applying gemaraproj/website#87 edits on
+    Windows 11 (PowerShell 5.1) with standalone cue v0.18.0 and no Go installed.
+  author:
+    id: littlecrowy
+    name: Daokai Huang
+    type: Human
+  mapping-references:
+    - id: GEMARA.ONBOARDING.CTL
+      title: Gemara Tutorial Cross-Platform Onboarding Controls
+      version: 0.1.0
+    - id: GEMARA.ONBOARDING.POL
+      title: Gemara Website Introductory Tutorial Portability Policy
+      version: 0.1.0
+
+target:
+  id: gemaraproj-website-pr87
+  name: "gemaraproj/website tutorials/first-control-catalog/index.md (PR #87)"
+  type: Software
+  uri: "https://github.com/gemaraproj/website/pull/87"
+  environment: "Windows 11, PowerShell 5.1, standalone cue v0.18.0, no Go installed"
+
+result: Passed
+
+evaluations:
+  - name: "CTL01: Standalone CUE installation documented"
+    result: Passed
+    message: "PR #87 links CUE's official installation docs and GitHub Releases / Homebrew before `go install`."
+    control:
+      reference-id: GEMARA.ONBOARDING.CTL
+      entry-id: GEMARA.ONBOARDING.CTL01
+    assessment-logs:
+      - requirement:
+          reference-id: GEMARA.ONBOARDING.CTL
+          entry-id: GEMARA.ONBOARDING.CTL01.AR01
+        plan:
+          reference-id: GEMARA.ONBOARDING.POL
+          entry-id: PLAN.CTL01
+        description: "Verify standalone CUE install links appear in Before you start."
+        result: Passed
+        message: "Confirmed standalone CUE release binary and Homebrew options are presented before Go."
+        applicability: ["tutorial-docs"]
+        steps:
+          - "Review diff of PR #87 line 13."
+          - "Confirm standalone cue v0.18.0 binary runs without Go."
+        steps-executed: 2
+        start: "2026-12-08T14:28:00Z"
+        end: "2026-12-08T14:29:00Z"
+        confidence-level: High
+
+  - name: "CTL02: Portable shell commands for Windows PowerShell 5.1"
+    result: Passed
+    message: "PR #87 splits `mkdir` and `cd` onto two lines and scopes `export PATH` to macOS/Linux."
+    control:
+      reference-id: GEMARA.ONBOARDING.CTL
+      entry-id: GEMARA.ONBOARDING.CTL02
+    assessment-logs:
+      - requirement:
+          reference-id: GEMARA.ONBOARDING.CTL
+          entry-id: GEMARA.ONBOARDING.CTL02.AR01
+        plan:
+          reference-id: GEMARA.ONBOARDING.POL
+          entry-id: PLAN.CTL02
+        description: "Verify updated setup commands run cleanly in Windows PowerShell 5.1."
+        result: Passed
+        message: "Both `mkdir gemara-tutorial` and `cd gemara-tutorial` execute cleanly in PowerShell 5.1."
+        applicability: ["tutorial-docs"]
+        steps:
+          - "Review diff of PR #87 lines 25 and 30-31."
+          - "Run directory creation and navigation in PowerShell 5.1."
+        steps-executed: 2
+        start: "2026-12-08T14:29:00Z"
+        end: "2026-12-08T14:29:30Z"
+        confidence-level: High
+
+  - name: "CTL03: Cross-platform CUE diagnostic line description"
+    result: Passed
+    message: "PR #87 instructs readers to locate `./my-catalog.yaml:27:12` regardless of line ordering."
+    control:
+      reference-id: GEMARA.ONBOARDING.CTL
+      entry-id: GEMARA.ONBOARDING.CTL03
+    assessment-logs:
+      - requirement:
+          reference-id: GEMARA.ONBOARDING.CTL
+          entry-id: GEMARA.ONBOARDING.CTL03.AR01
+        plan:
+          reference-id: GEMARA.ONBOARDING.POL
+          entry-id: PLAN.CTL03
+        description: "Confirm Step 3 wording matches both macOS (last line) and Windows cue v0.18.0 (middle line)."
+        result: Passed
+        message: "Line 121 now points readers to `./my-catalog.yaml:27:12` and explicitly notes platform line-order differences."
+        applicability: ["tutorial-docs"]
+        steps:
+          - "Review diff of PR #87 line 121."
+        steps-executed: 1
+        start: "2026-12-08T14:29:30Z"
+        end: "2026-12-08T14:29:45Z"
+        confidence-level: High
+
+  - name: "CTL04: End-to-end verification on Go-free Windows 11"
+    result: Passed
+    message: "All four tutorial steps verified on Windows 11 PowerShell 5.1 with standalone cue v0.18.0 and no Go."
+    control:
+      reference-id: GEMARA.ONBOARDING.CTL
+      entry-id: GEMARA.ONBOARDING.CTL04
+    assessment-logs:
+      - requirement:
+          reference-id: GEMARA.ONBOARDING.CTL
+          entry-id: GEMARA.ONBOARDING.CTL04.AR01
+        plan:
+          reference-id: GEMARA.ONBOARDING.POL
+          entry-id: PLAN.CTL04
+        description: "Execute Steps 1-4 end-to-end on Windows 11 PowerShell 5.1 without Go."
+        result: Passed
+        message: "Step 2 exited 0, Step 3 exited 1 with expected typo error, Step 4 exited 0."
+        applicability: ["docs-ci"]
+        steps:
+          - "Run `cue vet -c -d '#ControlCatalog' github.com/gemaraproj/gemara@v1.6.0 my-catalog.yaml` (exit 0)."
+          - "Run `cue vet` with `EXAMPLE.WEB.ACESS` typo (exit 1, `.\\my-catalog.yaml:27:12`)."
+          - "Restore `EXAMPLE.WEB.ACCESS` and re-run `cue vet` (exit 0)."
+        steps-executed: 3
+        start: "2026-12-08T14:29:45Z"
+        end: "2026-12-08T14:30:00Z"
+        confidence-level: High

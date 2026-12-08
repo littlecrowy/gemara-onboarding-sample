@@ -4,18 +4,23 @@ metadata:
   type: ControlCatalog
   gemara-version: "1.6.0"
   version: 0.1.0
+  date: "2026-12-08T14:00:00Z"
   description: >-
-    Proposed controls for keeping Gemara's introductory tutorial usable on
-    Windows, macOS, and Linux without requiring a Go toolchain.
+    Proposed Layer 2 controls for keeping Gemara's introductory tutorial usable
+    on Windows, macOS, and Linux without requiring a Go toolchain.
   author:
     id: littlecrowy
     name: Daokai Huang
     type: Human
   mapping-references:
+    - id: GEMARA.ONBOARDING.GUI
+      title: Gemara Cross-Platform Onboarding Guidance
+      version: 0.1.0
+      description: Local Layer 1 guidance catalog defining newcomer accessibility objectives.
     - id: GEMARA.ONBOARDING.THR
       title: Gemara Tutorial Cross-Platform Onboarding Threats
       version: 0.1.0
-      description: Local threat catalog capturing observed Windows/non-Go onboarding failure modes.
+      description: Local Layer 2 threat catalog capturing observed Windows/non-Go onboarding failure modes.
   applicability-groups:
     - id: tutorial-docs
       title: Introductory tutorial documentation
@@ -39,6 +44,12 @@ controls:
       Ensure newcomers who only need `cue vet` can install CUE without setting
       up a full Go toolchain.
     group: GEMARA.ONBOARDING.AUTHORING
+    guidelines:
+      - reference-id: GEMARA.ONBOARDING.GUI
+        remarks: Implements the standalone tooling statement for CLI-only tutorials.
+        entries:
+          - reference-id: GEMARA.ONBOARDING.GUI01
+            remarks: Reduces unnecessary setup prerequisites for non-Go users.
     threats:
       - reference-id: GEMARA.ONBOARDING.THR
         remarks: Removes the unnecessary Go barrier for CLI-only tutorials.
@@ -62,6 +73,12 @@ controls:
       Prevent copy-paste syntax errors for newcomers running default shells on
       Windows, macOS, or Linux.
     group: GEMARA.ONBOARDING.AUTHORING
+    guidelines:
+      - reference-id: GEMARA.ONBOARDING.GUI
+        remarks: Implements portable shell command guidance.
+        entries:
+          - reference-id: GEMARA.ONBOARDING.GUI01
+            remarks: Eliminates copy-paste failures on default Windows shells.
     threats:
       - reference-id: GEMARA.ONBOARDING.THR
         remarks: Eliminates POSIX-only command failures on Windows PowerShell 5.1.
@@ -82,6 +99,12 @@ controls:
       Keep error-reading guidance accurate across operating systems and CUE
       versions even when stack-line ordering varies.
     group: GEMARA.ONBOARDING.AUTHORING
+    guidelines:
+      - reference-id: GEMARA.ONBOARDING.GUI
+        remarks: Implements cross-platform diagnostic explanation guidance.
+        entries:
+          - reference-id: GEMARA.ONBOARDING.GUI01
+            remarks: Keeps Step 3 explanations accurate on both macOS and Windows.
     threats:
       - reference-id: GEMARA.ONBOARDING.THR
         remarks: Prevents readers from looking at the wrong diagnostic line on Windows.
@@ -102,6 +125,12 @@ controls:
       Detect OS-specific shell or toolchain regressions in introductory
       tutorials before they reach newcomers.
     group: GEMARA.ONBOARDING.VERIFICATION
+    guidelines:
+      - reference-id: GEMARA.ONBOARDING.GUI
+        remarks: Verifies cross-platform tutorial portability before publication.
+        entries:
+          - reference-id: GEMARA.ONBOARDING.GUI01
+            remarks: Confirms actual end-to-end execution on Windows without Go.
     threats:
       - reference-id: GEMARA.ONBOARDING.THR
         remarks: Catches Go-dependency and PowerShell regressions automatically.

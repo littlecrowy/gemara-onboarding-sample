@@ -1,0 +1,56 @@
+title: Gemara Cross-Platform Onboarding Guidance
+metadata:
+  id: GEMARA.ONBOARDING.GUI
+  type: GuidanceCatalog
+  gemara-version: "1.6.0"
+  version: 0.1.0
+  date: "2026-12-08T14:00:00Z"
+  description: >-
+    Layer 1 onboarding objectives for Gemara introductory tutorials, ensuring
+    newcomers on Windows, macOS, and Linux can complete their first validation
+    without avoidable toolchain or shell friction.
+  author:
+    id: littlecrowy
+    name: Daokai Huang
+    type: Human
+  applicability-groups:
+    - id: intro-tutorials
+      title: Introductory tutorials
+      description: Getting-started tutorials on gemara.openssf.org aimed at first-time users.
+
+type: Best Practice
+
+groups:
+  - id: GEMARA.ONBOARDING.PRINCIPLES
+    title: Newcomer accessibility
+    description: Practices that keep introductory documentation runnable across common developer environments.
+
+guidelines:
+  - id: GEMARA.ONBOARDING.GUI01
+    title: Minimize prerequisites and shell assumptions in introductory tutorials
+    objective: >-
+      Allow first-time users on Windows, macOS, and Linux to follow an
+      introductory tutorial from setup to validation without installing
+      unrelated toolchains or debugging OS-specific shell syntax.
+    group: GEMARA.ONBOARDING.PRINCIPLES
+    applicability: ["intro-tutorials"]
+    rationale:
+      importance: >-
+        Newcomers evaluating Gemara come from GRC, security, Python, and
+        Windows backgrounds as well as Go/Unix environments. Unnecessary setup
+        barriers cause drop-off before users experience Gemara's schema checks.
+      goals:
+        - Keep CLI-only tutorials runnable without a Go toolchain.
+        - Ensure copy-pasted commands work in default Windows PowerShell 5.1 as well as POSIX shells.
+        - Keep diagnostic explanations accurate across platforms and CUE versions.
+    statements:
+      - id: GEMARA.ONBOARDING.GUI01.S01
+        title: Document standalone tooling paths
+        text: >-
+          When a tutorial only requires the CUE CLI, document standalone
+          installation methods before language-specific package installers.
+      - id: GEMARA.ONBOARDING.GUI01.S02
+        title: Use portable shell commands and output descriptions
+        text: >-
+          Avoid shell-specific syntax where portable alternatives exist, and
+          describe validation output by content rather than fixed line position.

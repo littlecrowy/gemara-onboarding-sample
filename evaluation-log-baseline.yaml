@@ -1,0 +1,110 @@
+metadata:
+  id: GEMARA.ONBOARDING.EVAL.BASELINE
+  type: EvaluationLog
+  gemara-version: "1.6.0"
+  version: 0.1.0
+  date: "2026-12-08T13:47:00Z"
+  description: >-
+    Actual baseline evaluation of /tutorials/first-control-catalog/ on
+    gemaraproj/website@main (prior to PR #87), executed on Windows 11
+    (PowerShell 5.1) with standalone cue v0.18.0 and no Go toolchain installed.
+  author:
+    id: littlecrowy
+    name: Daokai Huang
+    type: Human
+  mapping-references:
+    - id: GEMARA.ONBOARDING.CTL
+      title: Gemara Tutorial Cross-Platform Onboarding Controls
+      version: 0.1.0
+    - id: GEMARA.ONBOARDING.POL
+      title: Gemara Website Introductory Tutorial Portability Policy
+      version: 0.1.0
+
+target:
+  id: gemaraproj-website-first-control-catalog
+  name: "gemaraproj/website tutorials/first-control-catalog/index.md (baseline main)"
+  type: Software
+  uri: "https://gemara.openssf.org/tutorials/first-control-catalog/"
+  environment: "Windows 11, PowerShell 5.1, standalone cue v0.18.0, no Go installed"
+
+result: Failed
+
+evaluations:
+  - name: "CTL01: Standalone CUE installation documented"
+    result: Failed
+    message: "Before you start requires Go 1.25+ and lists only `go install`, with no standalone CUE binary link."
+    control:
+      reference-id: GEMARA.ONBOARDING.CTL
+      entry-id: GEMARA.ONBOARDING.CTL01
+    assessment-logs:
+      - requirement:
+          reference-id: GEMARA.ONBOARDING.CTL
+          entry-id: GEMARA.ONBOARDING.CTL01.AR01
+        plan:
+          reference-id: GEMARA.ONBOARDING.POL
+          entry-id: PLAN.CTL01
+        description: "Inspect installation instructions in tutorials/first-control-catalog/index.md."
+        result: Failed
+        message: "Line 13 states 'You need Go 1.25 or later and a terminal' and provides only `go install cuelang.org/go/cmd/cue@latest`."
+        applicability: ["tutorial-docs"]
+        steps:
+          - "Read tutorials/first-control-catalog/index.md lines 11-26."
+          - "Verify whether a standalone CUE install option is linked before go install."
+        steps-executed: 2
+        start: "2026-12-08T13:44:00Z"
+        end: "2026-12-08T13:45:00Z"
+        confidence-level: High
+        recommendation: "Link to CUE GitHub Releases and Homebrew installation docs before `go install` (see gemaraproj/website#86)."
+
+  - name: "CTL02: Portable shell commands for Windows PowerShell 5.1"
+    result: Failed
+    message: "Setup commands use POSIX-only `export PATH=...` and `&&` chaining, which fail in Windows PowerShell 5.1."
+    control:
+      reference-id: GEMARA.ONBOARDING.CTL
+      entry-id: GEMARA.ONBOARDING.CTL02
+    assessment-logs:
+      - requirement:
+          reference-id: GEMARA.ONBOARDING.CTL
+          entry-id: GEMARA.ONBOARDING.CTL02.AR01
+        plan:
+          reference-id: GEMARA.ONBOARDING.POL
+          entry-id: PLAN.CTL02
+        description: "Check setup shell commands in Windows PowerShell 5.1."
+        result: Failed
+        message: "`mkdir gemara-tutorial && cd gemara-tutorial` is a syntax error in PowerShell 5.1; `export PATH=...` is POSIX-only."
+        applicability: ["tutorial-docs"]
+        steps:
+          - "Inspect lines 25 and 30 of tutorials/first-control-catalog/index.md."
+          - "Verify command compatibility in Windows PowerShell 5.1."
+        steps-executed: 2
+        start: "2026-12-08T13:45:00Z"
+        end: "2026-12-08T13:46:00Z"
+        confidence-level: High
+        recommendation: "Split `mkdir gemara-tutorial` and `cd gemara-tutorial` onto two lines and scope `export PATH` to macOS/Linux."
+
+  - name: "CTL03: Cross-platform CUE diagnostic line description"
+    result: Failed
+    message: "Tutorial states `./my-catalog.yaml:27:12` is on the last line, but Windows cue v0.18.0 prints it on the middle line."
+    control:
+      reference-id: GEMARA.ONBOARDING.CTL
+      entry-id: GEMARA.ONBOARDING.CTL03
+    assessment-logs:
+      - requirement:
+          reference-id: GEMARA.ONBOARDING.CTL
+          entry-id: GEMARA.ONBOARDING.CTL03.AR01
+        plan:
+          reference-id: GEMARA.ONBOARDING.POL
+          entry-id: PLAN.CTL03
+        description: "Run Step 3 intentional typo (`EXAMPLE.WEB.ACESS`) with standalone cue v0.18.0 on Windows 11."
+        result: Failed
+        message: "Observed `.\\my-catalog-broken.yaml:27:12` on line 2 of 3 between two `controlcatalog.cue:28` paths, contradicting 'The last line'."
+        applicability: ["tutorial-docs"]
+        steps:
+          - "Introduce typo EXAMPLE.WEB.ACESS in my-catalog.yaml."
+          - "Run `cue vet -c -d '#ControlCatalog' github.com/gemaraproj/gemara@v1.6.0 my-catalog.yaml`."
+          - "Compare diagnostic line order against line 121 of the tutorial."
+        steps-executed: 3
+        start: "2026-12-08T13:47:00Z"
+        end: "2026-12-08T13:47:24Z"
+        confidence-level: High
+        recommendation: "Describe the diagnostic by filename (`./my-catalog.yaml:27:12`) instead of fixed position."
