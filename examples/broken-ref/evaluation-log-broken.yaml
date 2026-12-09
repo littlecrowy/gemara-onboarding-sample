@@ -1,0 +1,46 @@
+metadata:
+  id: MINIMAL.EVAL.BROKEN
+  type: EvaluationLog
+  gemara-version: "1.6.0"
+  version: 0.1.0
+  date: "2026-12-09T03:01:00Z"
+  description: >-
+    Minimal counterexample that passes single-file `cue vet` and permissive
+    `go-gemara` decoding while referencing a nonexistent control `MINIMAL.CTL99`.
+  author:
+    id: littlecrowy
+    name: Daokai Huang
+    type: Human
+  mapping-references:
+    - id: MINIMAL.CTL
+      title: Minimal Control Catalog (Broken-Ref Counterexample)
+      version: 0.1.0
+      url: https://raw.githubusercontent.com/littlecrowy/gemara-onboarding-sample/v0.1.0/control-catalog.yaml
+
+target:
+  id: minimal-target
+  name: "Minimal cross-file counterexample target"
+  type: Software
+
+result: Failed
+
+evaluations:
+  - name: "Broken cross-file reference example"
+    result: Failed
+    message: "References MINIMAL.CTL99, which does not exist in control-catalog.yaml."
+    control:
+      reference-id: MINIMAL.CTL
+      entry-id: MINIMAL.CTL99
+    assessment-logs:
+      - requirement:
+          reference-id: MINIMAL.CTL
+          entry-id: MINIMAL.CTL99.AR01
+        description: "Demonstrate single-file schema validation passing on broken cross-file ID."
+        result: Failed
+        message: "cue vet validates schema shape only and cannot detect missing target entry-ids."
+        applicability: ["minimal-app"]
+        steps:
+          - "Run cue vet on control-catalog.yaml and evaluation-log-broken.yaml."
+        steps-executed: 1
+        start: "2026-12-09T03:00:00Z"
+        end: "2026-12-09T03:00:01Z"

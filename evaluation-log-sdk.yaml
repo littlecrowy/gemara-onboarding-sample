@@ -1,0 +1,70 @@
+metadata:
+  id: GEMARA.ONBOARDING.EVAL.SDK
+  type: EvaluationLog
+  gemara-version: "1.6.0"
+  version: 0.1.0
+  date: "2026-12-09T03:12:00Z"
+  description: >-
+    Schema-vs-SDK consistency evaluation comparing github.com/gemaraproj/go-gemara@v0.13.0
+    (generated from SchemaVersion v1.5.0) against github.com/gemaraproj/gemara@v1.6.0
+    artifacts and the cross-file integrity suite on Windows 11 with go1.26.12.
+  author:
+    id: littlecrowy
+    name: Daokai Huang
+    type: Human
+  mapping-references:
+    - id: GEMARA.ONBOARDING.CTL
+      title: Gemara Tutorial Cross-Platform Onboarding Controls
+      version: 0.1.0
+      url: https://raw.githubusercontent.com/littlecrowy/gemara-onboarding-sample/v0.1.0/control-catalog.yaml
+    - id: GEMARA.ONBOARDING.POL
+      title: Gemara Website Introductory Tutorial Portability Policy
+      version: 0.1.0
+      url: https://raw.githubusercontent.com/littlecrowy/gemara-onboarding-sample/v0.1.0/policy.yaml
+
+target:
+  id: go-gemara-v0-13-0-consistency
+  name: "github.com/gemaraproj/go-gemara@v0.13.0 vs gemara@v1.6.0 CUE schema"
+  type: Software
+  uri: "https://github.com/gemaraproj/go-gemara/releases/tag/v0.13.0"
+  environment: "Windows 11, PowerShell 5.1, go1.26.12 windows/amd64, cue v0.18.0"
+
+result: Needs Review
+
+evaluations:
+  - name: "SDK vs. CUE schema version alignment and validation parity"
+    result: Needs Review
+    message: >-
+      go-gemara@v0.13.0 loads all valid v1.6.0 artifacts cleanly, but reports
+      SchemaVersion v1.5.0 and permissively decodes CUE-invalid inputs and
+      dangling cross-file entry-id references without error.
+    control:
+      reference-id: GEMARA.ONBOARDING.CTL
+      entry-id: GEMARA.ONBOARDING.CTL04
+    assessment-logs:
+      - requirement:
+          reference-id: GEMARA.ONBOARDING.CTL
+          entry-id: GEMARA.ONBOARDING.CTL04.AR01
+        plan:
+          reference-id: GEMARA.ONBOARDING.POL
+          entry-id: PLAN.CTL04
+        description: >-
+          Execute go-sdk-check/sdk_consistency_test.go against root artifacts,
+          an in-memory Step 3 group typo catalog, and examples/broken-ref/.
+        result: Needs Review
+        message: >-
+          All 4 tests in go test -v ./... passed (6.494s): valid artifacts decoded,
+          SchemaVersion=v1.5.0 lagged tutorial gemara-version=1.6.0, Decode accepted
+          group EXAMPLE.WEB.ACESS + unknown top-level field, and Load accepted
+          dangling entry-id MINIMAL.CTL99.
+        applicability: ["docs-ci"]
+        steps:
+          - "Run `go test -v ./...` in go-sdk-check/ using go1.26.12 and go-gemara@v0.13.0."
+          - "Compare against `cue vet -c` and `python scripts/check_refs.py examples/broken-ref`."
+        steps-executed: 2
+        start: "2026-12-09T03:11:02Z"
+        end: "2026-12-09T03:11:09Z"
+        confidence-level: High
+        recommendation: >-
+          Document clearly for newcomers that go-gemara Decode/Load is a struct
+          unmarshaler rather than a CUE constraint or cross-file reference validator.

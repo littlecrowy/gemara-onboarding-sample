@@ -1,0 +1,31 @@
+title: Minimal Control Catalog (Broken-Ref Counterexample)
+metadata:
+  id: MINIMAL.CTL
+  type: ControlCatalog
+  gemara-version: "1.6.0"
+  version: 0.1.0
+  date: "2026-12-09T03:00:00Z"
+  description: Minimal valid Layer 2 ControlCatalog declaring only MINIMAL.CTL01.
+  author:
+    id: littlecrowy
+    name: Daokai Huang
+    type: Human
+  applicability-groups:
+    - id: minimal-app
+      title: Minimal applicability group
+      description: Used only to satisfy minimal schema structure.
+
+groups:
+  - id: MINIMAL.GRP
+    title: Minimal group
+    description: Single group declared for MINIMAL.CTL01.
+
+controls:
+  - id: MINIMAL.CTL01
+    title: Minimal declared control
+    objective: Provide one valid control entry so MINIMAL.CTL99 is measurably missing.
+    group: MINIMAL.GRP
+    assessment-requirements:
+      - id: MINIMAL.CTL01.AR01
+        text: The minimal declared control MUST exist.
+        applicability: ["minimal-app"]

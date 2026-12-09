@@ -20,7 +20,7 @@ def _copy_yaml_artifacts(tmp_path: Path) -> Path:
 
 def test_repo_artifacts_pass() -> None:
     count, errors = validate_cross_references(ROOT)
-    assert count == 10
+    assert count == 11
     assert errors == []
 
 
@@ -74,3 +74,10 @@ def test_local_or_untagged_mapping_url_detected(tmp_path: Path) -> None:
     )
     _, errors = validate_cross_references(work)
     assert any("mapping-references url" in e for e in errors)
+
+
+def test_minimal_broken_ref_example_fails_checker() -> None:
+    count, errors = validate_cross_references(ROOT / "examples" / "broken-ref")
+    assert count == 2
+    assert any("MINIMAL.CTL99" in e for e in errors)
+    assert any("MINIMAL.CTL99.AR01" in e for e in errors)
