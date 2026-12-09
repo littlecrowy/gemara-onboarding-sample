@@ -19,6 +19,7 @@ class Artifact:
     artifact_type: str
     version: str
     mapping_refs: dict[str, str]
+    mapping_ref_urls: dict[str, str]
     entry_ids: set[str]
     data: dict[str, Any]
 
@@ -91,9 +92,12 @@ def load_artifacts(root: Path) -> tuple[dict[str, Artifact], list[str]]:
         atype = str(meta["type"])
         version = str(meta.get("version", ""))
         refs: dict[str, str] = {}
+        ref_urls: dict[str, str] = {}
         for ref in meta.get("mapping-references") or []:
             if isinstance(ref, dict) and "id" in ref:
-                refs[str(ref["id"])] = str(ref.get("version", ""))
+                rid = str(ref["id"])
+                refs[rid] = str(ref.get("version", ""))
+                ref_urls[rid] = str(ref.get("url", ""))
 
         if aid in artifacts:
             errors.append(f"{path.name}: duplicate metadata.id '{aid}' (also in {artifacts[aid].path.name})")
@@ -105,6 +109,7 @@ def load_artifacts(root: Path) -> tuple[dict[str, Artifact], list[str]]:
             artifact_type=atype,
             version=version,
             mapping_refs=refs,
+            mapping_ref_urls=ref_urls,
             entry_ids=_collect_entry_ids(raw),
             data=raw,
         )
@@ -199,15 +204,23 @@ def validate_cross_references(root: Path) -> tuple[int, list[str]]:
     for art in artifacts.values():
         data = art.data
 
-        # 1. Check mapping-references versions against loaded artifacts.
+        # 1. Check mapping-references versions and published URLs against loaded artifacts.
         for ref_id, declared_ver in art.mapping_refs.items():
             target = artifacts.get(ref_id)
             if target is None:
                 errors.append(f"{art.path.name}: mapping-references declares unknown artifact '{ref_id}'")
-            elif declared_ver and target.version and declared_ver != target.version:
+                continue
+            if declared_ver and target.version and declared_ver != target.version:
                 errors.append(
                     f"{art.path.name}: mapping-references version mismatch for '{ref_id}' "
                     f"(declared '{declared_ver}', actual '{target.version}')"
+                )
+            ref_url = art.mapping_ref_urls.get(ref_id, "")
+            expected_suffix = f"/v{target.version}/{target.path.name}"
+            if not ref_url.startswith("https://") or not ref_url.endswith(expected_suffix):
+                errors.append(
+                    f"{art.path.name}: mapping-references url for '{ref_id}' must start with "
+                    f"'https://' and end with '{expected_suffix}' (got '{ref_url or '<missing>'}')"
                 )
 
         # 2. Layer 2 threat -> capability and control -> guidance/threat mappings.

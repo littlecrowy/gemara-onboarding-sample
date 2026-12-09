@@ -17,9 +17,11 @@ metadata:
     - id: GEMARA.ONBOARDING.GUI
       title: Gemara Cross-Platform Onboarding Guidance
       version: 0.1.0
+      url: https://raw.githubusercontent.com/littlecrowy/gemara-onboarding-sample/v0.1.0/guidance-catalog.yaml
     - id: GEMARA.ONBOARDING.CTL
       title: Gemara Tutorial Cross-Platform Onboarding Controls
       version: 0.1.0
+      url: https://raw.githubusercontent.com/littlecrowy/gemara-onboarding-sample/v0.1.0/control-catalog.yaml
 
 contacts:
   responsible:

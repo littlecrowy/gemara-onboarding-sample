@@ -15,15 +15,19 @@ metadata:
     - id: GEMARA.ONBOARDING.POL
       title: Gemara Website Introductory Tutorial Portability Policy
       version: 0.1.0
+      url: https://raw.githubusercontent.com/littlecrowy/gemara-onboarding-sample/v0.1.0/policy.yaml
     - id: GEMARA.ONBOARDING.EVAL.BASELINE
       title: Baseline Evaluation Log on website@main
       version: 0.1.0
+      url: https://raw.githubusercontent.com/littlecrowy/gemara-onboarding-sample/v0.1.0/evaluation-log-baseline.yaml
     - id: GEMARA.ONBOARDING.EVAL.PR87
       title: Verification Evaluation Log on PR #87
       version: 0.1.0
+      url: https://raw.githubusercontent.com/littlecrowy/gemara-onboarding-sample/v0.1.0/evaluation-log-verified.yaml
     - id: GEMARA.ONBOARDING.ENF
       title: Enforcement Log for Baseline Failures
       version: 0.1.0
+      url: https://raw.githubusercontent.com/littlecrowy/gemara-onboarding-sample/v0.1.0/enforcement-log.yaml
 
 target:
   id: gemaraproj-website-first-control-catalog

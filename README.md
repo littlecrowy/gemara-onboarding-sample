@@ -40,17 +40,21 @@ Layer 7: audit-log.yaml               (GEMARA.ONBOARDING.AUD)
 | `threat-catalog.yaml` | Layer 2 · `ThreatCatalog` | Observed Windows / non-Go failure modes (`website#86`) |
 | `control-catalog.yaml` | Layer 2 · `ControlCatalog` | Proposed authoring and verification controls mitigating each threat |
 | `policy.yaml` | Layer 3 · `Policy` | Draft policy, assessment plans, and review gate for tutorial PRs |
-| `mapping-document.yaml` | Layer 4 · `MappingDocument` | Maps Layer 2 controls (`CTL01`–`CTL04`) to Layer 1 guidance (`GUI01`) |
+| `mapping-document.yaml` | Layer 4 · `MappingDocument` | Maps Layer 2 controls (`CTL01`–`CTL04`) to Layer 1 guidance (`GUI01`) around the sensitive activity of maintaining `gemara.openssf.org` tutorials |
 | `evaluation-log-baseline.yaml` | Layer 5 · `EvaluationLog` | Actual baseline evaluation on `website@main` (`result: Failed`) |
 | `evaluation-log-verified.yaml` | Layer 5 · `EvaluationLog` | Verification evaluation after PR `#87` (`result: Passed`) |
 | `enforcement-log.yaml` | Layer 6 · `EnforcementLog` | Records filing `#86` and opening `#87` in response to baseline findings |
 | `audit-log.yaml` | Layer 7 · `AuditLog` | Audits baseline findings vs. PR `#87` verification evidence against `policy.yaml` |
 
+## Published Artifact References (`v0.1.0`)
+
+Per Gemara's spec design, published artifacts cross-reference immutable published versions rather than local development paths. Every `metadata.mapping-references` entry in this repo targets a version-tagged raw URL under release tag `v0.1.0` (`https://raw.githubusercontent.com/littlecrowy/gemara-onboarding-sample/v0.1.0/<artifact>.yaml`).
+
 ## Cross-File Reference Integrity Checker
 
 `cue vet` validates each YAML file individually against the Gemara schema, so broken cross-file `reference-id`, `entry-id`, or version references pass single-file validation silently.
 
-`scripts/check_refs.py` loads all local Gemara artifacts, verifies every `mapping-references` version matches its target file, and checks every cross-file reference across Layers 1–7. `tests/test_check_refs.py` verifies both the valid repo chain and three negative mutation cases (missing `entry-id`, undeclared `reference-id`, and version mismatch).
+`scripts/check_refs.py` loads all artifacts in this repo, verifies that every `mapping-references` version and `https://.../v<version>/<artifact>.yaml` URL aligns with its target file, and checks every cross-file reference across Layers 1–7. `tests/test_check_refs.py` verifies both the valid repo chain and four negative mutation cases (missing `entry-id`, undeclared `reference-id`, version mismatch, and local/untagged `mapping-references` URL).
 
 ```powershell
 pip install pyyaml pytest

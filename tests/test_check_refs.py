@@ -59,3 +59,18 @@ def test_version_mismatch_detected(tmp_path: Path) -> None:
     )
     _, errors = validate_cross_references(work)
     assert any("version mismatch" in e for e in errors)
+
+
+def test_local_or_untagged_mapping_url_detected(tmp_path: Path) -> None:
+    work = _copy_yaml_artifacts(tmp_path)
+    threat_file = work / "threat-catalog.yaml"
+    threat_file.write_text(
+        threat_file.read_text(encoding="utf-8").replace(
+            "https://raw.githubusercontent.com/littlecrowy/gemara-onboarding-sample/v0.1.0/capability-catalog.yaml",
+            "./capability-catalog.yaml",
+            1,
+        ),
+        encoding="utf-8",
+    )
+    _, errors = validate_cross_references(work)
+    assert any("mapping-references url" in e for e in errors)

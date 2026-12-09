@@ -16,11 +16,13 @@ metadata:
     - id: GEMARA.ONBOARDING.GUI
       title: Gemara Cross-Platform Onboarding Guidance
       version: 0.1.0
-      description: Local Layer 1 guidance catalog defining newcomer accessibility objectives.
+      description: Layer 1 guidance catalog defining newcomer accessibility objectives.
+      url: https://raw.githubusercontent.com/littlecrowy/gemara-onboarding-sample/v0.1.0/guidance-catalog.yaml
     - id: GEMARA.ONBOARDING.THR
       title: Gemara Tutorial Cross-Platform Onboarding Threats
       version: 0.1.0
-      description: Local Layer 2 threat catalog capturing observed Windows/non-Go onboarding failure modes.
+      description: Layer 2 threat catalog capturing observed Windows/non-Go onboarding failure modes.
+      url: https://raw.githubusercontent.com/littlecrowy/gemara-onboarding-sample/v0.1.0/threat-catalog.yaml
   applicability-groups:
     - id: tutorial-docs
       title: Introductory tutorial documentation

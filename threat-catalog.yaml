@@ -16,7 +16,8 @@ metadata:
     - id: GEMARA.ONBOARDING.CAP
       title: Gemara Tutorial Cross-Platform Onboarding Capabilities
       version: 0.1.0
-      description: Local capability catalog defining expected newcomer onboarding outcomes.
+      description: Layer 2 capability catalog defining expected newcomer onboarding outcomes.
+      url: https://raw.githubusercontent.com/littlecrowy/gemara-onboarding-sample/v0.1.0/capability-catalog.yaml
 
 groups:
   - id: GEMARA.ONBOARDING.FRICTION

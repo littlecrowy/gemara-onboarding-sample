@@ -16,9 +16,11 @@ metadata:
     - id: GEMARA.ONBOARDING.CTL
       title: Gemara Tutorial Cross-Platform Onboarding Controls
       version: 0.1.0
+      url: https://raw.githubusercontent.com/littlecrowy/gemara-onboarding-sample/v0.1.0/control-catalog.yaml
     - id: GEMARA.ONBOARDING.POL
       title: Gemara Website Introductory Tutorial Portability Policy
       version: 0.1.0
+      url: https://raw.githubusercontent.com/littlecrowy/gemara-onboarding-sample/v0.1.0/policy.yaml
 
 target:
   id: gemaraproj-website-first-control-catalog
